@@ -107,10 +107,10 @@ td img,tbody th img{height:40px;width:58px;object-fit:contain;display:inline-blo
 
 /* ---- the forge */
 .forge{margin-top:28px;background:var(--well);border:1px solid var(--stone);border-radius:5px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:34px}
-.runes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 24px}
+.runes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 24px}
 .runes button{background:var(--ink);border:2px solid var(--stone);border-radius:5px;color:var(--parch);font:700 16px/1.2 var(--label);padding:14px 6px 12px;cursor:pointer}
 .runes span{display:grid;place-items:center;height:64px;margin-bottom:8px}.runes img{max-height:60px;max-width:84px}
-.runes button:hover{border-color:var(--muted)}.runes [aria-pressed=true]{border-color:var(--amber);background:#2e2138;box-shadow:0 0 22px #ffb63633}
+.runes .no{opacity:.38}.runes button:hover{border-color:var(--muted)}.runes [aria-pressed=true]{border-color:var(--amber);background:#2e2138;box-shadow:0 0 22px #ffb63633}
 .sum{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:400 34px/1 var(--title);color:var(--muted)}.sum img{height:58px;width:auto;max-width:100px;object-fit:contain}.sum b{font-weight:400;color:var(--epic)}
 .forge .out p{margin:14px 0 0}
 .builds{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;list-style:none;padding:0;margin:26px 0 0}

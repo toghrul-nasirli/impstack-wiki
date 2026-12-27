@@ -52,13 +52,16 @@ if (forge) {
   const made = JSON.parse($('#fusions').textContent); let picked = ['bomb', 'frost'];
   const show = () => {
     $$('[data-rune]', forge).forEach(b => b.setAttribute('aria-pressed', picked.includes(b.dataset.rune)));
-    if (picked.length < 2) { $('.sum', forge).textContent = 'Pick one more'; return; }
+    // Not every two go together: what does not fit the first one steps back.
+    $$('[data-rune]', forge).forEach(b => b.classList.toggle('no', picked.length === 1 && b.dataset.rune !== picked[0] && !made.some(m => m.of.includes(b.dataset.rune) && m.of.includes(picked[0]))));
+    if (picked.length < 2) { $('.sum', forge).textContent = 'Pick one more'; $('.what', forge).textContent = ''; $('.more', forge).hidden = true; return; }
     const f = made.find(m => m.of.every(p => picked.includes(p)));
+    $('.more', forge).hidden = false;
     $('.sum', forge).innerHTML = `<img src="img/power-${f.of[0]}.webp" alt=""> + <img src="img/power-${f.of[1]}.webp" alt=""> = <img src="img/power-${f.img}.webp" alt=""> <b>${f.n}</b>`;
     $('.what', forge).textContent = f.d; $('.more', forge).href = '#' + f.id;
     const v = $('video', forge); v.poster = `media/${f.film}.jpg`; v.src = `media/${f.film}.mp4`; if (v.seen && !v.halted) v.play().catch(() => {});
   };
-  $$('[data-rune]', forge).forEach(b => b.onclick = () => { const r = b.dataset.rune; picked = picked.includes(r) ? picked.filter(p => p !== r) : [...picked, r].slice(-2); show(); });
+  $$('[data-rune]', forge).forEach(b => b.onclick = () => { const r = b.dataset.rune; picked = picked.includes(r) ? picked.filter(p => p !== r) : [...picked, r].slice(-2); if (picked.length === 2 && !made.some(m => picked.every(p => m.of.includes(p)))) picked = [r]; show(); });
   show();
 }
 
