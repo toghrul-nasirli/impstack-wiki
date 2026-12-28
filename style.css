@@ -106,6 +106,14 @@ td img,tbody th img{height:40px;width:58px;max-width:none;object-fit:contain;dis
 .map li::before{content:counter(p);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--amber);color:var(--ink);font:700 15px/28px var(--label);text-align:center}
 .map li b{font:700 18.5px/1.3 var(--label)}
 
+/* ---- every combination on a card */
+.duos{grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:44px 28px;align-items:start}
+.duos article{scroll-margin-top:16px;min-width:0}.duos article[hidden]{display:none}
+.duos h3{display:flex;align-items:center;gap:12px;font-size:23px;min-height:46px}.duos h3 img{height:44px;max-width:76px;object-fit:contain}
+.duos small{display:block;color:var(--muted);font:700 15px/1.3 var(--label);margin-bottom:8px}
+.duos details{margin-top:10px}.duos summary{cursor:pointer;font:700 16px/1.4 var(--label);color:var(--amber);padding:6px 0}
+.duos dl{margin:10px 0 0;font-size:16.5px;line-height:1.4}.duos dt{font:700 15px/1.4 var(--label);color:var(--muted)}.duos dd{margin:0 0 8px}
+
 /* ---- the forge */
 .forge{margin-top:28px;background:var(--well);border:1px solid var(--stone);border-radius:5px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:34px}
 .goes{display:flex;flex-wrap:wrap;gap:10px 26px}.goes a{display:flex;align-items:center;gap:10px;min-width:210px}.goes img{width:46px;max-height:46px;object-fit:contain;margin:0}.goes b,.goes small{display:block}.goes small{color:var(--muted)}
@@ -191,5 +199,7 @@ body{font-size:18px}
 .facts{grid-template-columns:1fr}.facts dt{padding-bottom:0}.facts dd{border:0;padding-top:0}
 .new li{grid-template-columns:78px 46px 1fr;gap:12px;padding-left:12px}.new li>b{font-size:21px}.new img{max-width:46px}
 }
-@media(max-width:560px){.entry.tri{grid-template-columns:1fr}.rooms{grid-template-columns:1fr}.rooms a{min-height:0}.entry.wide{grid-template-columns:1fr}}
+@media(max-width:560px){.duos{grid-template-columns:1fr 1fr;gap:34px 14px}.duos h3{flex-direction:column;align-items:flex-start;gap:6px;font-size:19px;overflow-wrap:anywhere}.duos h3 img{height:36px}.duos dd,.duos p{overflow-wrap:anywhere}
+.scroll:has(.goes) table,.scroll:has(.goes) tbody,.scroll:has(.goes) tr,.scroll:has(.goes) th,.scroll:has(.goes) td{display:block;min-width:0;white-space:normal}.scroll:has(.goes) thead{display:none}.scroll:has(.goes) tbody th{border:0;font-size:20px;padding-top:22px}.goes{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}.goes a{min-width:0}.goes img{width:38px}
+.entry.tri{grid-template-columns:1fr}.rooms{grid-template-columns:1fr}.rooms a{min-height:0}.entry.wide{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side{transition:none}}

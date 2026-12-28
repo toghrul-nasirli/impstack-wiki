@@ -65,6 +65,15 @@ if (forge) {
   show();
 }
 
+// ---- the combinations of one power; a link to one of them opens its numbers
+const duos = $('#duos');
+if (duos) {
+  const only = f => { $$('.filter button').forEach(o => o.setAttribute('aria-pressed', o.dataset.f === f)); $$('article', duos).forEach(a => a.hidden = f !== 'all' && !a.dataset.t.split(' ').includes(f)); };
+  $$('.filter button').forEach(b => b.onclick = () => only(b.dataset.f));
+  const open = () => { const a = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (a && duos.contains(a)) { if (a.hidden) only('all'); $('details', a).open = true; a.scrollIntoView({ block: 'start' }); } };
+  addEventListener('hashchange', open); open();
+}
+
 // ---- cards by kind
 const deck = $('#deck');
 if (deck) $$('.filter button').forEach(b => b.onclick = () => {
