@@ -82,8 +82,9 @@ th{font:700 16px/1.25 var(--label);color:var(--muted);text-align:left;vertical-a
 th,td{padding:9px 18px 9px 0;border-bottom:1px solid #ffffff17}
 tbody th{color:var(--parch);white-space:nowrap}
 tbody th,td{vertical-align:middle}
+tbody th:has(img),td:has(img){white-space:nowrap}
 tr.boss th,tr.boss td{color:var(--danger)}
-td img,tbody th img{height:40px;width:58px;object-fit:contain;display:inline-block;vertical-align:middle;margin-right:14px}
+td img,tbody th img{height:40px;width:58px;max-width:none;object-fit:contain;display:inline-block;vertical-align:middle;margin-right:14px}
 
 .reel{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:26px 24px;margin-top:28px}
 .reel h3{font-size:21px;margin:14px 0 4px}.reel p{font-size:17.5px;line-height:1.42;margin:0}
@@ -180,7 +181,7 @@ main{margin-left:0}.side{transform:translateX(-102%);transition:transform .22s e
 .rooms{grid-template-columns:1fr 1fr}.rooms li,.rooms li.w{grid-column:auto}
 }
 @media(max-width:760px){
-table.roomy{min-width:620px}tbody th,td{padding-right:14px}
+table.roomy{min-width:620px}tbody th,td{padding-right:14px}td img,tbody th img{width:40px;margin-right:9px}tbody th:has(img),td:has(img){padding-right:16px}
 body{font-size:18px}
 .gate .wrap{grid-template-columns:1fr;gap:34px;padding-top:30px}.gate .film{max-width:300px;margin:0 auto}.gate p{font-size:21px}
 .entry,.map,.forge{grid-template-columns:1fr}.entry{gap:20px;padding:36px 0}.entry .film{max-width:340px;width:100%;margin:0 auto}.map .pic{max-width:340px;margin:0 auto}
