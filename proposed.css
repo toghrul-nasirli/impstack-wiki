@@ -1,5 +1,5 @@
 /* proposed-designs.html: every look brings its own colours and letters */
-@font-face{font-family:Piedra;src:url(fonts/piedra.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Piedra;src:url(fonts/proposed/piedra.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Alegreya Sans";src:url(fonts/body-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Alegreya Sans";src:url(fonts/body-700.woff2) format("woff2");font-weight:700;font-display:swap}
 *{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark;-webkit-text-size-adjust:100%}
