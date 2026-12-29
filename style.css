@@ -89,7 +89,7 @@ td img,tbody th img{height:40px;width:58px;max-width:none;object-fit:contain;dis
 .reel{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:26px 24px;margin-top:28px}
 .reel h3{font-size:21px;margin:14px 0 4px}.reel p{font-size:17.5px;line-height:1.42;margin:0}
 .reel.big{grid-template-columns:repeat(auto-fill,minmax(270px,320px))}
-.reel.five{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:26px 18px}
+.reel.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 16px}.reel.five .film{margin:0}
 .reel.even video{aspect-ratio:4/5;object-fit:cover;object-position:50% 42%}
 .steps{counter-reset:s;list-style:none;padding:0}
 .steps li+li{margin-top:16px}.steps li p{margin:4px 0 0}
@@ -161,10 +161,10 @@ td img,tbody th img{height:40px;width:58px;max-width:none;object-fit:contain;dis
 .btn.alt{background:var(--panel);color:var(--parch)}.btn:hover{filter:brightness(1.1)}
 .rooms{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;list-style:none;padding:0;margin:30px 0 0}
 .rooms li{grid-column:span 2}.rooms li.w{grid-column:span 3}
-.rooms a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;height:100%;min-height:158px;background:var(--well);border-radius:5px;padding:20px 20px 20px 22px;color:var(--parch);text-decoration:none;border:1px solid transparent}
+.rooms a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;height:100%;min-height:158px;background:var(--well);border-radius:5px;padding:20px 20px 20px 22px;color:var(--parch);text-decoration:none;border:1px solid transparent}
 .rooms a:hover{border-color:var(--amber);background:var(--panel)}
-.rooms b{font:400 31px/1 var(--title);color:var(--amber);display:block;margin-bottom:8px}.rooms span{font-size:17.5px;line-height:1.35;display:block}
-.rooms img{height:112px;width:auto;max-width:130px;object-fit:contain}
+.rooms b{font:400 25px/1 var(--title);color:var(--amber);display:block;margin-bottom:8px}.rooms span{font-size:17.5px;line-height:1.35;display:block}
+.rooms img{height:92px;width:auto;max-width:92px;object-fit:contain}
 .cast{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;list-style:none;padding:0;margin:28px 0 0}
 .cast a{text-decoration:none;color:var(--parch);font:700 15.5px/1.2 var(--label);text-align:center;display:block}.cast img{border-radius:4px;margin-bottom:8px;border:2px solid transparent}.cast a:hover img{border-color:var(--amber)}
 
@@ -205,3 +205,12 @@ body{font-size:18px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side{transition:none}}
 /* two films leave the text too little room on a normal laptop */
 @media(max-width:1420px) and (min-width:761px){.entry.wide:not(.tri){grid-template-columns:minmax(0,300px) minmax(0,300px)}.entry.wide:not(.tri) .say{grid-column:1/-1}}
+.relics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:18px;margin-top:28px}
+.relic{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start;background:var(--well);border-radius:5px;padding:22px;scroll-margin-top:90px}
+.relic>img{width:120px;height:120px;object-fit:contain}
+.relic h3{margin:0 0 4px}.relic p{margin:0 0 6px}.relic small{display:block;font-size:16px;opacity:.85}
+.relic ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:l}
+.relic ol li{counter-increment:l;display:grid;grid-template-columns:30px 1fr;padding:6px 0;border-top:1px solid #ffffff12;margin:0}
+.relic ol li:before{content:counter(l);font:400 22px/1.1 var(--title);color:var(--amber)}
+@media(max-width:520px){.relic{grid-template-columns:76px 1fr;gap:14px;padding:16px}.relic>img{width:76px;height:76px}}
+@media(max-width:640px){table.places{min-width:0}table.places tr>:nth-child(3){display:none}table.places tbody th,table.places tbody td{white-space:normal}}
