@@ -5,7 +5,7 @@
 @font-face{font-family:"Alegreya Sans";src:url(fonts/body-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Alegreya Sans";src:url(fonts/body-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--ink:#0d0a17;--well:#1c1730;--panel:#241d38;--stone:#5a4f70;--stone-dark:#3a3150;--parch:#f5e9d0;--muted:#b3a6c4;--amber:#ffb636;--danger:#ff6b63;--flame:#ff8a2b;
---common:#d9cfe6;--rare:#4fb4ff;--epic:#c77bff;--legendary:#ffa21a;--side:284px;--title:Piedra,Georgia,serif;--label:Skranji,"Trebuchet MS",sans-serif}
+--common:#d9cfe6;--rare:#4fb4ff;--epic:#c77bff;--legendary:#ffa21a;--ultra:#fff2c8;--side:284px;--title:Piedra,Georgia,serif;--label:Skranji,"Trebuchet MS",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px;color-scheme:dark;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--parch);font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif}
@@ -69,7 +69,7 @@ figcaption{font-size:16.5px;line-height:1.35;color:var(--muted);padding:9px 4px 
 .entry .say>h3{font:400 38px/1 var(--title);color:var(--amber);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .entry .say>h3 img{height:62px;width:auto;max-width:110px;object-fit:contain}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 16px;font:700 16px/1.3 var(--label);color:var(--muted)}
-.r-common{color:var(--common)}.r-rare{color:var(--rare)}.r-epic{color:var(--epic)}.r-legendary{color:var(--legendary)}
+.r-common{color:var(--common)}.r-rare{color:var(--rare)}.r-epic{color:var(--epic)}.r-legendary{color:var(--legendary)}.r-ultra{color:var(--ultra)}
 blockquote{margin:0 0 16px;font:700 20px/1.35 var(--label);color:var(--parch)}
 .facts{margin:16px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:0 22px;max-width:640px}
 .facts>*{padding:8px 0;margin:0;border-top:1px solid #ffffff14}
@@ -133,7 +133,7 @@ td img,tbody th img{height:40px;width:58px;max-width:none;object-fit:contain;dis
 .filter button[aria-pressed=true]{background:var(--amber);color:var(--ink);border-color:var(--amber)}
 .deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:24px 0 0;padding:0;list-style:none}
 .deck li{--c:var(--common);display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:start;background:var(--panel);border:2px solid color-mix(in srgb,var(--c) 55%,var(--ink));border-radius:6px;padding:16px 18px 16px 14px}
-.deck .rare{--c:var(--rare)}.deck .epic{--c:var(--epic)}.deck .legendary{--c:var(--legendary);box-shadow:0 0 26px #ffa21a2e}
+.deck .rare{--c:var(--rare)}.deck .epic{--c:var(--epic)}.deck .legendary{--c:var(--legendary);box-shadow:0 0 26px #ffa21a2e}.deck .ultra{--c:var(--ultra);box-shadow:0 0 30px #fff2c83d}
 .deck span.i{display:grid;place-items:center;height:78px}.deck img{max-height:74px;max-width:82px;width:auto}
 .deck h3{font-size:21px}.deck h3 a{color:inherit;text-decoration:none}.deck h3 a:hover{text-decoration:underline}
 .deck small{display:block;font:700 14.5px/1.4 var(--label);color:var(--c);margin:3px 0 6px}
@@ -203,3 +203,5 @@ body{font-size:18px}
 .scroll:has(.goes) table,.scroll:has(.goes) tbody,.scroll:has(.goes) tr,.scroll:has(.goes) th,.scroll:has(.goes) td{display:block;min-width:0;white-space:normal}.scroll:has(.goes) thead{display:none}.scroll:has(.goes) tbody th{border:0;font-size:20px;padding-top:22px}.goes{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}.goes a{min-width:0}.goes img{width:38px}
 .entry.tri{grid-template-columns:1fr}.rooms{grid-template-columns:1fr}.rooms a{min-height:0}.entry.wide{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side{transition:none}}
+/* two films leave the text too little room on a normal laptop */
+@media(max-width:1420px) and (min-width:761px){.entry.wide:not(.tri){grid-template-columns:minmax(0,300px) minmax(0,300px)}.entry.wide:not(.tri) .say{grid-column:1/-1}}
