@@ -8,6 +8,7 @@ const eye = 'IntersectionObserver' in window && new IntersectionObserver(list =>
 }), { threshold: 0.25 });
 function film(f) {
   const v = $('video', f), b = $('button', f);
+  if (!v) return;
   v.halted = calm; f.classList.toggle('off', v.halted);
   const flip = () => { v.halted = !v.halted; f.classList.toggle('off', v.halted); b.setAttribute('aria-label', v.halted ? 'Play film' : 'Pause film'); v.halted ? v.pause() : v.play().catch(() => {}); };
   b.onclick = flip; v.onclick = flip; b.setAttribute('aria-label', calm ? 'Play film' : 'Pause film');
