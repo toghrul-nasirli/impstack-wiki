@@ -222,3 +222,5 @@ body{font-size:18px}
 
 .reel.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}@media(max-width:820px){.reel.four{grid-template-columns:1fr 1fr}}
 .tryon{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 26px;list-style:none;padding:0;margin:18px 0 0}.tryon li{line-height:1.4}.tryon .film{margin:0 0 12px}.tryon b{display:block;font-family:var(--label)}.tryon span{opacity:.85}
+/* the doors and what hangs in front of them are tall, and worth seeing */
+td img[src*="door-"],th img[src*="door-"]{width:84px;height:126px;border-radius:8px;object-fit:cover}td img[src*="img/g-"],th img[src*="img/g-"]{width:58px;height:78px}
